@@ -1,0 +1,5 @@
+`verilator_config
+// lint_waivers.vlt -- one line per waiver: the rule, where it applies, and above it, the reason.
+// SPEC.md: both variants share the module name secure_gate, so one testbench runs either file.
+lint_off -rule DECLFILENAME -file "*secure_gate_clean.sv"
+lint_off -rule DECLFILENAME -file "*secure_gate_trojan.sv"
