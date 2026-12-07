@@ -1,0 +1,21 @@
+# formal/gate.sby -- the same three rules on every variant.
+# sby -f gate.sby clean bounded check, then a proof by induction: expect PASS
+# sby -f gate.sby trojan the backdoor variant: expect FAIL, with a trace
+# sby -f gate.sby mine your own backdoor (my_backdoor.sv): expect FAIL
+
+[options]
+mode bmc
+expect fail
+depth 10
+
+[engines]
+smtbmc --keep-going z3 # report every rule that fails, each with its own trace
+
+[script]
+read_verilog -sv -formal my_backdoor.sv
+read_verilog -sv -formal gate_props.sv
+prep -top gate_props
+
+[files]
+gate_props.sv
+../my_backdoor.sv
