@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T16:37:51" hostname="net1547.net.ucf.edu" package="gate" id="0" name="clean" tests="3" errors="0" failures="0" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="PASS"/>
+<property name="status" value="PASS"/>
+</properties>
+<testcase classname="clean" name="build execution" time="0">
+</testcase>
+<testcase classname="clean" name="Property ASSERT in gate_props at gate_props.sv:15.9-15.66" time="0" type="ASSERT" location="gate_props.sv:15.9-15.66" id="p1_no_backdoor">
+</testcase>
+<testcase classname="clean" name="Property ASSERT in gate_props at gate_props.sv:16.9-16.69" time="0" type="ASSERT" location="gate_props.sv:16.9-16.69" id="p2_no_leak">
+</testcase>
+<testcase classname="clean" name="Property ASSERT in gate_props at gate_props.sv:29.9-29.59" time="0" type="ASSERT" location="gate_props.sv:29.9-29.59" id="p3_count_holds">
+</testcase>
+<system-out>SBY 16:37:50 [gate_clean] Removing directory '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_clean'.
+SBY 16:37:50 [gate_clean] Copy '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_props.sv' to '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_clean/src/gate_props.sv'.
+SBY 16:37:50 [gate_clean] Copy '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/../secure_gate_clean.sv' to '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_clean/src/secure_gate_clean.sv'.
+SBY 16:37:50 [gate_clean] engine_0: smtbmc --keep-going z3
+SBY 16:37:51 [gate_clean] base: starting process &quot;cd gate_clean/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 16:37:51 [gate_clean] base: finished (returncode=0)
+SBY 16:37:51 [gate_clean] prep: starting process &quot;cd gate_clean/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 16:37:51 [gate_clean] prep: finished (returncode=0)
+SBY 16:37:51 [gate_clean] smt2: starting process &quot;cd gate_clean/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 16:37:51 [gate_clean] smt2: finished (returncode=0)
+SBY 16:37:51 [gate_clean] engine_0.basecase: starting process &quot;cd gate_clean; yosys-smtbmc -s z3 --presat --keep-going --noprogress -t 10  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY 16:37:51 [gate_clean] engine_0.induction: starting process &quot;cd gate_clean; yosys-smtbmc -s z3 --presat -i --noprogress -t 10  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2&quot;
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 16:37:51 [gate_clean] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 16:37:51 [gate_clean] engine_0.induction: ##   0:00:00  Trying induction in step 10..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 16:37:51 [gate_clean] engine_0.induction: ##   0:00:00  Trying induction in step 9..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 16:37:51 [gate_clean] engine_0.induction: ##   0:00:00  Trying induction in step 8..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 5..
+SBY 16:37:51 [gate_clean] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 5..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 6..
+SBY 16:37:51 [gate_clean] engine_0.induction: ##   0:00:00  Status: passed
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 6..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 7..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 7..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 8..
+SBY 16:37:51 [gate_clean] engine_0.induction: finished (returncode=0)
+SBY 16:37:51 [gate_clean] engine_0.induction: Status returned by engine for induction: pass
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 8..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assumptions in step 9..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Checking assertions in step 9..
+SBY 16:37:51 [gate_clean] engine_0.basecase: ##   0:00:00  Status: passed
+SBY 16:37:51 [gate_clean] engine_0.basecase: finished (returncode=0)
+SBY 16:37:51 [gate_clean] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 16:37:51 [gate_clean] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:37:51 [gate_clean] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:37:51 [gate_clean] summary: engine_0 (smtbmc --keep-going z3) returned pass for basecase
+SBY 16:37:51 [gate_clean] summary: engine_0 (smtbmc --keep-going z3) returned pass for induction
+SBY 16:37:51 [gate_clean] summary: engine_0 did not produce any traces
+SBY 16:37:51 [gate_clean] summary: successful proof by k-induction.
+SBY 16:37:51 [gate_clean] DONE (PASS, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>
