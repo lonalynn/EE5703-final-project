@@ -1,0 +1,9 @@
+# running in gate_clean/src/
+read_verilog -sv -formal secure_gate_clean.sv
+read_verilog -sv -formal gate_props.sv
+prep -top gate_props
+
+hierarchy -smtcheck
+rename -witness
+write_jny -no-connections ../model/design.json
+write_rtlil ../model/design.il

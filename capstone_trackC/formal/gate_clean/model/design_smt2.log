@@ -1,0 +1,124 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Executing script file `design_smt2.ys' --
+
+1. Executing RTLIL frontend.
+Input filename: design_prep.il
+
+2. Executing HIERARCHY pass (managing design hierarchy).
+
+2.1. Analyzing design hierarchy..
+Top module:  \gate_props
+Used module:     \secure_gate
+
+2.2. Analyzing design hierarchy..
+Top module:  \gate_props
+Used module:     \secure_gate
+Removed 0 unused modules.
+Module gate_props directly or indirectly contains formal properties -> setting "keep" attribute.
+
+3. Executing FORMALFF pass.
+
+4. Executing DFFUNMAP pass (unmap clock enable and synchronous reset from FFs).
+
+5. Printing statistics.
+
+=== secure_gate ===
+
+   Number of wires:                 13
+   Number of wire bits:             93
+   Number of public wires:           9
+   Number of public wire bits:      68
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                  8
+     $add                            1
+     $anyinit                        1
+     $assume                         1
+     $eq                             1
+     $mux                            3
+     $not                            1
+
+=== gate_props ===
+
+   Number of wires:                 28
+   Number of wire bits:             87
+   Number of public wires:          13
+   Number of public wire bits:      72
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 26
+     $anyinit                        4
+     $anyseq                         1
+     $assert                         3
+     $assume                         1
+     $eq                             2
+     $ff                             2
+     $logic_and                      2
+     $logic_not                      5
+     $logic_or                       2
+     $mux                            2
+     $not                            1
+     secure_gate                     1
+
+=== design hierarchy ===
+
+   gate_props                        1
+     secure_gate                     1
+
+   Number of wires:                 41
+   Number of wire bits:            180
+   Number of public wires:          22
+   Number of public wire bits:     140
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:                 33
+     $add                            1
+     $anyinit                        5
+     $anyseq                         1
+     $assert                         3
+     $assume                         2
+     $eq                             3
+     $ff                             2
+     $logic_and                      2
+     $logic_not                      5
+     $logic_or                       2
+     $mux                            5
+     $not                            2
+
+6. Executing SMT2 backend.
+
+6.1. Executing BMUXMAP pass.
+
+6.2. Executing DEMUXMAP pass.
+Creating SMT-LIBv2 representation of module secure_gate.
+Creating SMT-LIBv2 representation of module gate_props.
+
+End of script. Logfile hash: ae2acf19f8, CPU: user 0.01s system 0.01s, MEM: 16.93 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 66% 2x write_smt2 (0 sec), 20% 2x read_rtlil (0 sec), ...
