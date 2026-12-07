@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+<testsuite timestamp="2026-12-07T16:37:51" hostname="net1547.net.ucf.edu" package="gate" id="0" name="trojan" tests="3" errors="0" failures="2" time="0" skipped="0">
+<properties>
+<property name="os" value="Linux"/>
+<property name="expect" value="FAIL"/>
+<property name="status" value="FAIL"/>
+</properties>
+<testcase classname="trojan" name="build execution" time="0">
+</testcase>
+<testcase classname="trojan" name="Property ASSERT in gate_props at gate_props.sv:15.9-15.66" time="0" type="ASSERT" location="gate_props.sv:15.9-15.66" id="p1_no_backdoor" tracefile="engine_0/trace0.vcd">
+<failure type="ASSERT" message="Property ASSERT in gate_props at gate_props.sv:15.9-15.66 failed. Trace file: engine_0/trace0.vcd" />
+</testcase>
+<testcase classname="trojan" name="Property ASSERT in gate_props at gate_props.sv:16.9-16.69" time="0" type="ASSERT" location="gate_props.sv:16.9-16.69" id="p2_no_leak" tracefile="engine_0/trace1.vcd">
+<failure type="ASSERT" message="Property ASSERT in gate_props at gate_props.sv:16.9-16.69 failed. Trace file: engine_0/trace1.vcd" />
+</testcase>
+<testcase classname="trojan" name="Property ASSERT in gate_props at gate_props.sv:29.9-29.59" time="0" type="ASSERT" location="gate_props.sv:29.9-29.59" id="p3_count_holds">
+</testcase>
+<system-out>SBY 16:37:50 [gate_clean] Removing directory '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_clean'.
+SBY 16:37:50 [gate_trojan] Removing directory '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_trojan'.
+SBY 16:37:50 [gate_trojan] Copy '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_props.sv' to '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_trojan/src/gate_props.sv'.
+SBY 16:37:50 [gate_trojan] Copy '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/../secure_gate_trojan.sv' to '/home/net/ha496216/EEL5703/code/capstone/trojan/formal/gate_trojan/src/secure_gate_trojan.sv'.
+SBY 16:37:51 [gate_trojan] engine_0: smtbmc --keep-going z3
+SBY 16:37:51 [gate_trojan] base: starting process &quot;cd gate_trojan/src; yosys -ql ../model/design.log ../model/design.ys&quot;
+SBY 16:37:51 [gate_trojan] base: finished (returncode=0)
+SBY 16:37:51 [gate_trojan] prep: starting process &quot;cd gate_trojan/model; yosys -ql design_prep.log design_prep.ys&quot;
+SBY 16:37:51 [gate_trojan] prep: finished (returncode=0)
+SBY 16:37:51 [gate_trojan] smt2: starting process &quot;cd gate_trojan/model; yosys -ql design_smt2.log design_smt2.ys&quot;
+SBY 16:37:51 [gate_trojan] smt2: finished (returncode=0)
+SBY 16:37:51 [gate_trojan] engine_0: starting process &quot;cd gate_trojan; yosys-smtbmc -s z3 --presat --keep-going --noprogress -t 10  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2&quot;
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Solver: z3
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  BMC failed!
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Assert failed in gate_props: p1_no_backdoor
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking remaining assertions..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Assert failed in gate_props: p2_no_leak
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Assert failed in gate_props: p1_no_backdoor [failed before]
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace1.vcd
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace1_tb.v
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace1.smtc
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace1.yw
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking remaining assertions..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 2..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 2..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 3..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 3..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 4..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 4..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 5..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 5..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 6..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 6..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 7..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 7..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 8..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 8..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assumptions in step 9..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Checking assertions in step 9..
+SBY 16:37:51 [gate_trojan] engine_0: ##   0:00:00  Status: failed
+SBY 16:37:51 [gate_trojan] engine_0: finished (returncode=1)
+SBY 16:37:51 [gate_trojan] engine_0: Status returned by engine: FAIL
+SBY 16:37:51 [gate_trojan] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:37:51 [gate_trojan] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY 16:37:51 [gate_trojan] summary: engine_0 (smtbmc --keep-going z3) returned FAIL
+SBY 16:37:51 [gate_trojan] summary: counterexample trace: gate_trojan/engine_0/trace0.vcd
+SBY 16:37:51 [gate_trojan] summary:   failed assertion gate_props.p1_no_backdoor at gate_props.sv:15.9-15.66
+SBY 16:37:51 [gate_trojan] summary: counterexample trace: gate_trojan/engine_0/trace1.vcd
+SBY 16:37:51 [gate_trojan] summary:   failed assertion gate_props.p1_no_backdoor at gate_props.sv:15.9-15.66
+SBY 16:37:51 [gate_trojan] summary:   failed assertion gate_props.p2_no_leak at gate_props.sv:16.9-16.69
+SBY 16:37:51 [gate_trojan] DONE (FAIL, rc=0)
+</system-out>
+<system-err>
+</system-err>
+</testsuite>
+</testsuites>

@@ -1,0 +1,10 @@
+Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+engine_0 (smtbmc --keep-going z3) returned FAIL
+counterexample trace: engine_0/trace0.vcd
+counterexample trace: engine_0/trace0.yw
+  failed assertion gate_props.p1_no_backdoor at gate_props.sv:15.9-15.66
+counterexample trace: engine_0/trace1.vcd
+counterexample trace: engine_0/trace1.yw
+  failed assertion gate_props.p1_no_backdoor at gate_props.sv:15.9-15.66
+  failed assertion gate_props.p2_no_leak at gate_props.sv:16.9-16.69
