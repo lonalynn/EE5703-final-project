@@ -1,0 +1,14 @@
+initial
+assume (= [$formal$gate_props.sv:29$10_EN] false)
+assume (= [_witness_.anyinit_procdff_47] false)
+assume (= [seen] false)
+assume (= [u_gate.cnt] #x00)
+assume (= [was_count] #x00)
+assume (= [was_in_reset] false)
+assume (= [was_unlocked] false)
+
+state 0
+assume (= [clk] false)
+assume (= [data_in] #x00)
+assume (= [key] #xc0ffee00)
+assume (= [rst_n] false)
