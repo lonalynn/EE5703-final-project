@@ -2,10 +2,12 @@
 # sby -f gate.sby clean bounded check, then a proof by induction: expect PASS
 # sby -f gate.sby trojan the backdoor variant: expect FAIL, with a trace
 # sby -f gate.sby mine your own backdoor (my_backdoor.sv): expect FAIL
+
 [tasks]
 clean
 trojan
 mine
+
 [options]
 clean: mode prove
 clean: expect pass
@@ -14,17 +16,19 @@ trojan: expect fail
 mine: mode bmc
 mine: expect fail
 depth 10
+
 [engines]
 smtbmc --keep-going z3 # report every rule that fails, each with its own trace
+
 [script]
 clean: read_verilog -sv -formal secure_gate_clean.sv
 trojan: read_verilog -sv -formal secure_gate_trojan.sv
 mine: read_verilog -sv -formal my_backdoor.sv
 read_verilog -sv -formal gate_props.sv
 prep -top gate_props
+
 [files]
 gate_props.sv
 clean: ../secure_gate_clean.sv
 trojan: ../secure_gate_trojan.sv
 mine: ../my_backdoor.sv
-
