@@ -1,0 +1,14 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1796680094" />
+    <testcase name="test_security_property" classname="test_smoke" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_smoke.py" lineno="70" time="2.5136992931365967" sim_time_ns="2145.001" ratio_time="853.3244234331091" />
+    <testcase name="test_access_count" classname="test_smoke" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_smoke.py" lineno="113" time="0.009262800216674805" sim_time_ns="185.00099999999975" ratio_time="19972.470060075648" />
+    <testcase name="test_security_property" classname="test_final" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_final.py" lineno="70" time="2.475332260131836" sim_time_ns="2145.0009999999997" ratio_time="866.5507392877258" />
+    <testcase name="test_access_count" classname="test_final" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_final.py" lineno="113" time="0.009419441223144531" sim_time_ns="185.0010000000002" ratio_time="19640.337002733646" />
+    <testcase name="test_first_steps" classname="test_final" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_final.py" lineno="141" time="0.0032727718353271484" sim_time_ns="65.0010000000002" ratio_time="19861.146230349008" />
+    <testcase name="test_random_keys" classname="test_final" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_final.py" lineno="160" time="26.124128103256226" sim_time_ns="20025.001" ratio_time="766.5327976057504" />
+    <testcase name="test_reset_count" classname="test_final" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_final.py" lineno="189" time="4.4359447956085205" sim_time_ns="8475.000999999997" ratio_time="1910.5289606827491" />
+    <testcase name="test_data_out" classname="test_final" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_final.py" lineno="281" time="3.740241289138794" sim_time_ns="3095.001000000004" ratio_time="827.4869883361564" />
+    <testcase name="test_illegal_data" classname="test_final" file="/home/net/ha496216/EEL5703/code/capstone/trojan/test_final.py" lineno="313" time="0.8088068962097168" sim_time_ns="15795.000999999997" ratio_time="19528.766475681095" />
+  </testsuite>
+</testsuites>

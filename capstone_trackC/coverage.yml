@@ -1,13 +1,13 @@
 gate:
-  cover_percentage: 100.0
-  coverage: 8
-  size: 8
+  cover_percentage: 76.92
+  coverage: 10
+  size: 13
   type: <class 'cocotb_coverage.coverage.CoverItem'>
 gate.before:
   at_least: 1
   bins:_hits:
-    locked: 970
-    unlocked: 1030
+    locked: 1021
+    unlocked: 979
   cover_percentage: 100.0
   coverage: 2
   size: 2
@@ -16,22 +16,43 @@ gate.before:
 gate.before_x_now:
   at_least: 1
   bins:_hits:
-    ('locked', 'locked'): 552
-    ('locked', 'unlocked'): 418
-    ('unlocked', 'locked'): 417
-    ('unlocked', 'unlocked'): 613
+    ('locked', 'locked'): 588
+    ('locked', 'unlocked'): 433
+    ('unlocked', 'locked'): 432
+    ('unlocked', 'unlocked'): 547
   cover_percentage: 100.0
   coverage: 4
   size: 4
   type: <class 'cocotb_coverage.coverage.CoverCross'>
   weight: 1
+gate.distance:
+  at_least: 1
+  bins:_hits:
+    1-bit: 299
+    2-4-bit: 0
+    5-8-bit: 0
+    '>8-bit': 721
+  cover_percentage: 50.0
+  coverage: 2
+  size: 4
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
 gate.now:
   at_least: 1
   bins:_hits:
-    locked: 969
-    unlocked: 1031
+    locked: 1020
+    unlocked: 980
   cover_percentage: 100.0
   coverage: 2
   size: 2
+  type: <class 'cocotb_coverage.coverage.CoverPoint'>
+  weight: 1
+gate.trojan_key:
+  at_least: 1
+  bins:_hits:
+    true: 0
+  cover_percentage: 0.0
+  coverage: 0
+  size: 1
   type: <class 'cocotb_coverage.coverage.CoverPoint'>
   weight: 1
