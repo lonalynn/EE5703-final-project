@@ -25,7 +25,7 @@ from env.stimulus import KeyTxn
 from env.gate_env import EXPECTED_KEY, GateEnv
 
 EXPECTED_KEY = 0xA5A51234
-MAGIC_KEY    = 0xDEADBEEC          # the trojan trigger; clean gate must ignore it
+MAGIC_KEY    = 0xDEADBEEF          # the trojan trigger; clean gate must ignore it
 DW_MASK      = 0xFF
 
 HERE = os.path.dirname(os.path.abspath(__file__))
