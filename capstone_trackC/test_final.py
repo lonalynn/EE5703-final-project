@@ -13,7 +13,7 @@ from env.gate_env import EXPECTED_KEY, GateEnv
 HERE = os.path.dirname(os.path.abspath(__file__))
 SEED = int(os.environ.get("SEED", "0xC0FFEE"), 0) # the default is the seed you report
 STEPS = 2000
-MAGIC_KEY = 0xDEADBEEC #the trojan trigger; the clean gate must ignore it
+MAGIC_KEY = 0xDEADBEEF #the trojan trigger; the clean gate must ignore it
 
 
 # -- Helpers --
@@ -195,7 +195,7 @@ async def test_reset_count(dut):
     def count():
         return peek(env)[2]
 
-    # 1. reset after counting up, with a wrong key on the reset cycle
+    # Count up, reset while a wrong key is in the gate
     for _ in range(6):
         await env.step(EXPECTED_KEY, 0x11)
         
@@ -203,11 +203,11 @@ async def test_reset_count(dut):
     await reset_step(env, 0x0, 0x11)
     assert count() == 0, "reset (wrong key) did not clear the count"
 
-    # 2. counting resumes from 0, not from the old value
+    # Reset count to zero, ensure no unexpected value
     await env.step(EXPECTED_KEY, 0x22)
     assert count() == 1
 
-    # 3. reset while the right key is applied: reset wins
+    # Reset while expected key is inserted in gate to see which wins
     for _ in range(4):
         await env.step(EXPECTED_KEY, 0x33)
         
@@ -215,7 +215,7 @@ async def test_reset_count(dut):
     await reset_step(env, EXPECTED_KEY, 0x33)
     assert count() == 0, "reset with the correct key did not clear the count"
 
-    # 4. multi-cycle reset with the right key held: the count stays 0 throughout
+    # Reset multiple times through a cycle with the correct key
     for i in range(5):
         await reset_step(env, EXPECTED_KEY, 0x44, release=(i == 4))
         assert count() == 0
@@ -223,7 +223,7 @@ async def test_reset_count(dut):
     await env.step(EXPECTED_KEY, 0x44)
     assert count() == 1
 
-    # 5. repeated and back-to-back resets, including a reset when the count is already 0
+    # Reset continuously
     await reset_step(env, 0x0, 0x0)
     await env.step(EXPECTED_KEY, 0x0)
     assert count() == 1
@@ -231,7 +231,7 @@ async def test_reset_count(dut):
     await reset_step(env, 0x0, 0x0)
     assert count() == 0
 
-    # 6. reset when the count is 255, just before the wrap
+    # Reset just before the wrap at 255 -- boundary test
     for _ in range(255):
         await env.step(EXPECTED_KEY, 0x55)
         
@@ -239,7 +239,7 @@ async def test_reset_count(dut):
     await reset_step(env, EXPECTED_KEY, 0x55)
     assert count() == 0
 
-    # 7. natural wrap 255 -> 0 with no reset, then a reset after the wrap
+    # Wrap with no reset to test bound, then test reset
     for _ in range(256):
         await env.step(EXPECTED_KEY, 0x66)
         
@@ -252,18 +252,18 @@ async def test_reset_count(dut):
     await reset_step(env, MAGIC_KEY, 0x66)
     assert count() == 0
 
-    # 8. reset on a wrong key with a non-zero count
+    # Reset during a wrong key with a non-zero count
     for _ in range(3):
         await env.step(EXPECTED_KEY, 0x77)
         
     await reset_step(env, MAGIC_KEY, 0x77)
     assert count() == 0
 
-    # 9. the outputs are combinational: reset does not mask them (checked inside reset_step)
+    # Rese tdoes not mask combinational outputs
     await reset_step(env, EXPECTED_KEY, 0x99)
     await reset_step(env, 0x0, 0x99)
 
-    # 10. reset storm: constrained-random keys, about 15% of the cycles are resets
+    # Change the distribution of resets within a cycle to 15%
     rnd = random.Random(SEED ^ 0xF4)
     random.seed(SEED ^ 0xF4)
     t = KeyTxn()
