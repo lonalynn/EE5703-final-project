@@ -1,4 +1,4 @@
-# Strategies: <Track C: Secure_Gate >, <Project Group 11>
+# Strategies: Track C: Secure_Gate , <Project Group 11>
 
 ## Strategy 1: Formal Proof
 **What it is, and why here.** Formal Verification is a method that uses mathematical logic and proof techniques to show that the hardware behaves as intended. The plan rows that called for it are security properties P1, P2, and P3 from the SPEC with proper formal checks.
