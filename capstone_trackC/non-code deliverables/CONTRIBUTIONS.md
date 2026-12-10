@@ -17,7 +17,7 @@ first, so it must be consistent with the four sections above.
 
 \| Member \| Principal contributions                       \| Overall share \|  
 \|--------\|-----------------------------------------------\|--------------:\|  
-\| Hailey       \| vplan.md, test\_final.py, formal/, sva/, lint, final report  \| 33.33%  \|  
+\| Hailey       \| vplan.md, test\_final.py, formal/, sva/, lint, final report, coverage.md  \| 33.33%  \|  
 \| Lakshmi       \| vplan.md, stimulus.py, mutations\_mine.yaml, findings.md, contributions.md, final report \|    33.33%      \|  
 \| Lona       \|  vplan.md, coverage.py, strategies.md, readme.md, github repo, final report \|        33.33%       \|
 
@@ -57,5 +57,4 @@ person, always.
 \- \[X \] Every claim above can be traced to the repo history.  
 \- \[X \] This file was updated at each milestone, not reconstructed at the end.  
 \- \[X \] Every member has read this file and agrees it is accurate.
-
 
