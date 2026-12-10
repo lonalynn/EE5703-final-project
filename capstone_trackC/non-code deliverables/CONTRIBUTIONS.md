@@ -17,9 +17,9 @@ first, so it must be consistent with the four sections above.
 
 \| Member \| Principal contributions                       \| Overall share \|  
 \|--------\|-----------------------------------------------\|--------------:\|  
-\| Hailey       \| vplan.md, test\_final.py, formal/, sva/, lint, final report, coverage.md  \| 33.33%  \|  
+\| Hailey       \| vplan.md, test\_final.py, formal/, sva/, lint, final report, coverage.md, readme.md, closure.md  \| 33.33%  \|  
 \| Lakshmi       \| vplan.md, stimulus.py, mutations\_mine.yaml, findings.md, contributions.md, final report \|    33.33%      \|  
-\| Lona       \|  vplan.md, coverage.py, strategies.md, readme.md, github repo, final report \|        33.33%       \|
+\| Lona       \|  vplan.md, coverage.py, strategies.md, github repo, demo video, final report \|        33.33%       \|
 
 \*\*The three things this team did that we would each defend in an interview:\*\*
 
