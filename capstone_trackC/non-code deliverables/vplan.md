@@ -72,14 +72,14 @@ Every feature maps to at least one test; every test traces back to a feature. An
 
 | \# | Ambiguity or risk | Where in the spec | How I resolved it | Residual |
 | :---- | :---- | :---- | :---- | :---- |
-| 1 | **Ambiguity:** Counter happens on each rising edge | Contract 3 | asked / assumed /**tested** | Assume it happens on rising edge |
-| 2 | **Ambiguity**: Count \= 8 bits,  SPEC.md does not say whether it should wrap or stop at 256\.  | Ports (line 28\) | asked / assumed / **tested**  | Assume it wraps or stops  |
-| 3 | **Ambiguity:**  The Spec does not define the precedence of reset versus counter increment when rst\_n is active and key \== EXPECTED\_KEY on the same clock edge.  | Contract 3 | asked / **assumed /** tested both | Assume reset has higher priority |
-| 4 | **Risk**: P2 only constraints the wrong key. It doesn’t check that data out \= data in on the right key. | Security, P2 | asked / assumed / **tested both** | Assume the data is still correct without having been checked |
-| 5 | **Risk**: P1 does not provide “no false lock”. To be a complete property, it would also need key \== EXPECTED\_KEY \|-\> unlocked . |  Security, P1/P2 | asked / **assumed /** tested both | P1 and P2 assume correct functionality both ways |
-| 6 | **Ambiguity**: Active-low synchronous is stated, but it’s unclear how many cycles reset must be held or whether key/data in are constrained during reset. | Line 23, first signal in “Ports” | asked / assumed / **tested both** | Assume normal reset behavior |
-| 7 | **Risk:** P3 states that counter integrity “changes only on unlocked cycles”. P3 doesn’t specifically catch a counter failing to increment on an unlocked cycle or incrementing by 2\. | P3 | asked / assumed / **tested both** | None, addressed by Cross X2 |
-| 8 | **Ambiguity:** power up value of the system is not specified | Item 3 in Intended Behavior is the closest mention of this – it says “Reset clears \[the power up value\] to 0” | asked / **assumed /** tested both | Assume correct initialization of Power-Up Value |
+| 1 | **Ambiguity:** Counter happens on each rising edge | Contract 3 | **tested** | Assume it happens on rising edge |
+| 2 | **Ambiguity**: Count \= 8 bits,  SPEC.md does not say whether it should wrap or stop at 256\.  | Ports (line 28\) |  **tested**  | Assume it wraps or stops  |
+| 3 | **Ambiguity:**  The Spec does not define the precedence of reset versus counter increment when rst\_n is active and key \== EXPECTED\_KEY on the same clock edge.  | Contract 3 | **assumed**  | Assume reset has higher priority |
+| 4 | **Risk**: P2 only constraints the wrong key. It doesn’t check that data out \= data in on the right key. | Security, P2 |  **tested both** | Assume the data is still correct without having been checked |
+| 5 | **Risk**: P1 does not provide “no false lock”. To be a complete property, it would also need key \== EXPECTED\_KEY \|-\> unlocked . |  Security, P1/P2 |  **assumed**  | P1 and P2 assume correct functionality both ways |
+| 6 | **Ambiguity**: Active-low synchronous is stated, but it’s unclear how many cycles reset must be held or whether key/data in are constrained during reset. | Line 23, first signal in “Ports” | **tested both** | Assume normal reset behavior |
+| 7 | **Risk:** P3 states that counter integrity “changes only on unlocked cycles”. P3 doesn’t specifically catch a counter failing to increment on an unlocked cycle or incrementing by 2\. | P3 |  **tested both** | None, addressed by Cross X2 |
+| 8 | **Ambiguity:** power up value of the system is not specified | Item 3 in Intended Behavior is the closest mention of this – it says “Reset clears \[the power up value\] to 0” |  **assumed** | Assume correct initialization of Power-Up Value |
 
 ## 
 
